@@ -1,37 +1,52 @@
+# Wearable Dual-IMU Lumbar Posture Monitoring System
 
-This directory is intended for project header files.
+This repository contains the implementation of a wearable system for detecting unsafe lumbar posture during gym exercises such as deadlifts.
 
-A header file is a file containing C declarations and macro definitions
-to be shared between several project source files. You request the use of a
-header file in your project source file (C, C++, etc) located in `src` folder
-by including it, with the C preprocessing directive `#include'.
+This project was developed as part of a final-year Electronic and Electrical Engineering project.
 
-```src/main.c
+---
 
-#include "header.h"
+## System Overview
 
-int main (void)
-{
- ...
-}
-```
+The system uses two IMUs placed on the upper and lower back to estimate relative bending angle in real time.
 
-Including a header file produces the same results as copying the header file
-into each source file that needs it. Such copying would be time-consuming
-and error-prone. With a header file, the related declarations appear
-in only one place. If they need to be changed, they can be changed in one
-place, and programs that include the header file will automatically use the
-new version when next recompiled. The header file eliminates the labor of
-finding and changing all the copies as well as the risk that a failure to
-find one copy will result in inconsistencies within a program.
+When unsafe posture is detected, vibration feedback is triggered.
 
-In C, the convention is to give header files names that end with `.h'.
+---
 
-Read more about using header files in official GCC documentation:
+## Hardware
 
-* Include Syntax
-* Include Operation
-* Once-Only Headers
-* Computed Includes
+- 2 × IMU sensors (ICM-42688-P)
+- XIAO nRF52840 microcontroller
+- BLE communication
+- Vibration motor (LRA)
+- LiPo battery
 
-https://gcc.gnu.org/onlinedocs/cpp/Header-Files.html
+---
+
+## How it works
+
+1. Read IMU data (accelerometer + gyroscope)
+2. Estimate orientation (Mahony filter)
+3. Compute relative back angle
+4. Check thresholds
+5. Send BLE data + trigger vibration
+
+---
+
+## Repository Structure
+
+- `src/` → main firmware  
+- `lib/` → libraries  
+- `include/` → headers  
+
+---
+
+## How to run
+
+### Firmware
+
+Use PlatformIO:
+
+```bash
+pio run --target upload
